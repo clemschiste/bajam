@@ -1,6 +1,5 @@
 pub mod auth;
 pub mod config;
-pub mod db;
 pub mod escapades;
 pub mod heartbeat;
 pub mod middleware;

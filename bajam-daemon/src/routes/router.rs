@@ -29,8 +29,8 @@ pub fn create_router(state: AppState) -> Router {
     // Full router
     Router::new()
         .merge(auth::public_routes())
-        .route(paths::IMAGE, get(get_picture))
         .merge(protected_routes)
+        .route(paths::IMAGE, get(get_picture))
         .nest_service(paths::STATIC, ServeDir::new("static"))
         .layer(DefaultBodyLimit::max(20 * 1024 * 1024))
         .layer(from_fn(middleware_logger))
