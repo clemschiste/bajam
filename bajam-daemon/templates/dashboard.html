@@ -349,7 +349,7 @@
         escapadeHeartbeat: "{{ crate::routes::paths::ESCAPADE_HEARTBEAT }}",
         escapadeHeartbeats: "{{ crate::routes::paths::ESCAPADE_HEARTBEATS }}",
         heartbeat: "{{ crate::routes::paths::HEARTBEAT }}",
-        image: "{{ crate::routes::paths::IMAGE }}",
+        image: "{{ crate::routes::paths::PICTURE }}",
     };
     const fill = (path, params) =>
         path.replace(/\{(\w+)\}/g, (_, key) => encodeURIComponent(params[key]));
