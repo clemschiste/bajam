@@ -16,8 +16,7 @@ pub const ESCAPADE: &str = "/escapades/{escapade_id}";
 pub const ESCAPADE_HEARTBEAT: &str = "/escapades/{escapade_id}/heartbeat";
 pub const ESCAPADE_HEARTBEATS: &str = "/escapades/{escapade_id}/heartbeats";
 pub const HEARTBEAT: &str = "/heartbeats/{heartbeat_id}";
-pub const UPLOAD: &str = "/upload/{picture_id}";
-pub const IMAGE: &str = "/image/{picture_id}";
+pub const PICTURE: &str = "/picture/{picture_id}";
 
 pub const API_LOGIN: &str = "/api/login";
 pub const API_REGISTER: &str = "/api/register";
@@ -47,12 +46,8 @@ pub fn heartbeat(id: impl Display) -> String {
     fill(HEARTBEAT, "heartbeat_id", id)
 }
 
-pub fn upload(id: impl Display) -> String {
-    fill(UPLOAD, "picture_id", id)
-}
-
-pub fn image(id: impl Display) -> String {
-    fill(IMAGE, "picture_id", id)
+pub fn picture(id: impl Display) -> String {
+    fill(PICTURE, "picture_id", id)
 }
 
 pub fn api_escapade(id: impl Display) -> String {
