@@ -5,12 +5,12 @@ use crate::escapades::error::EscapadeServiceError;
 use super::queries::sql_insert_escapade;
 
 
-pub async fn create_escapade(db: &SqlitePool, user_id: i64, escapade_name: String) -> Result<(), EscapadeServiceError> {
-  sql_insert_escapade(db, user_id, escapade_name)
+pub async fn create_escapade(db: &SqlitePool, user_id: i64, escapade_name: String) -> Result<i64, EscapadeServiceError> {
+  let id = sql_insert_escapade(db, user_id, escapade_name)
     .await
     .map_err(|e| EscapadeServiceError::Internal(e.to_string()))?;
 
-  Ok(())
+  Ok(id)
 }
 
 // later

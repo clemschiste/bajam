@@ -14,5 +14,5 @@ pub fn routes() -> Router<AppState> {
             paths::API_ESCAPADE_HEARTBEAT,
             get(handler::heartbeat_list_api),
         )
-        .route(paths::ESCAPADE_HEARTBEAT, get(handler::heartbeat_list_api))
+        .route(paths::ESCAPADE_HEARTBEATS, get(handler::heartbeat_list_api))
 }

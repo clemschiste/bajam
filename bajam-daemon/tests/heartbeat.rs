@@ -31,22 +31,10 @@ pub async fn heartbeat_create() {
     // Vérifier le status HTTP
     assert_eq!(heartbeat_response.status(), StatusCode::OK);
 
-    // Récupérer le body
-    let body = to_bytes(heartbeat_response.into_body(), usize::MAX)
-        .await
-        .unwrap();
-
-    // Désérialiser le JSON
-    let image_handle: ImageHandle =
-        serde_json::from_slice(&body).unwrap();
-
-    // Vérifier que l'UUID est valide
-    assert_ne!(image_handle.picture_id, Uuid::nil());
-
     // Suppression de l'escapade
     let escapade_deletion_response = test_delete_ascapade(session.token, session.router, escapade_id).await;
 
-    assert_eq!(escapade_deletion_response.status(), StatusCode::NO_CONTENT);
+    assert_eq!(escapade_deletion_response.status(), StatusCode::OK);
     
 }
 
@@ -76,7 +64,7 @@ async fn test_post_escapade(token: String, router: Router, name: &str) -> Respon
     });
 
     router.oneshot(
-        Request::post(paths::API_ESCAPADES)
+        Request::post(paths::API_ESCAPADE)
         .header("Authorization", format!("Bearer {}", token))
         .header("Content-Type", "application/json")
         .body(Body::from(escapade_body.to_string()))

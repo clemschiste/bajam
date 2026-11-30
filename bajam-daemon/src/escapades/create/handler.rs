@@ -3,7 +3,7 @@ use axum::Form;
 use axum::response::Html;
 use axum::{http::StatusCode};
 use axum::{Extension, Json, extract::State};
-use bajam_common::models::escapade::{Escapade, EscapadePost};
+use bajam_common::models::escapade::{Escapade, EscapadePost, EscapadeResponse};
 use sqlx::Result;
 
 use crate::escapades::error::to_http;
@@ -25,11 +25,10 @@ pub async fn escapade_post_api(
   State(state): State<AppState>,
   Extension(auth_context): Extension<AuthContext>,
   Json(escapade): Json<EscapadePost>,
-) -> Result<(), (StatusCode, String)> {
+) -> Result<Json<EscapadeResponse>, (StatusCode, String)> {
 
-    create_escapade(&state.db, auth_context.user_id, escapade.name().to_string()).await.map_err(to_http)?;
-
-    Ok(())
+    let id = create_escapade(&state.db, auth_context.user_id, escapade.name().to_string()).await.map_err(to_http)?;
+    Ok(Json(EscapadeResponse { escapade_id: id }))
 }
 
 pub async fn escapade_post_web(

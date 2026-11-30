@@ -1,6 +1,6 @@
 use sqlx::SqlitePool;
 
-pub async fn sql_insert_escapade(db: &SqlitePool, user_id: i64, escapade_name: String) -> sqlx::Result<()> {
+pub async fn sql_insert_escapade(db: &SqlitePool, user_id: i64, escapade_name: String) -> sqlx::Result<i64> {
 
     let mut tx = db.begin().await?;
 
@@ -30,5 +30,5 @@ pub async fn sql_insert_escapade(db: &SqlitePool, user_id: i64, escapade_name: S
 
     tx.commit().await?;
 
-    Ok(())
+    Ok(escapade_id)
 }

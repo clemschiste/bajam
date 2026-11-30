@@ -1,5 +1,6 @@
 use crate::auth::middleware::*;
 use crate::escapades;
+use crate::heartbeat;
 use crate::middleware::logger::*;
 use crate::middleware::origin::middleware_origin;
 use crate::routes::paths;
@@ -19,6 +20,7 @@ pub fn create_router(state: AppState) -> Router {
         .merge(auth::protected_routes())
         .merge(escapades::protected_routes())
         .merge(pictures::protected_routes())
+        .merge(heartbeat::protected_routes())
         .layer(from_fn_with_state(state.clone(), middleware_origin)) // origin middleware
         .layer(from_fn_with_state(state.clone(), middleware_auth)); // auth middleware
 
